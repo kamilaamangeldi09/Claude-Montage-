@@ -9,8 +9,12 @@
 npm i                       # тәуелділіктерді орнату
 npm run dev                 # Remotion Studio — алдын ала қарау және өңдеу
 ./scripts/build_audio.sh    # саундтректі қайта синтездеу (Python 3 + numpy + ffmpeg)
-npx remotion render DamuTargetPremium out/DAMU_TARGET_PREMIUM.mp4
+./scripts/export_final.sh    # финалды экспорт → ../ДАМУ МОНТАЖ/DAMU_TARGET_PREMIUM.mp4
 ```
+
+`export_final.sh` кадрларды PNG түрінде (сапа жоғалтпай) рендерлеп, FFmpeg арқылы
+H.264 High / yuv420p / BT.709 + AAC 320 kbps, `+faststart` етіп кодтайды.
+Жылдам тексеру үшін: `npx remotion render DamuTargetPremium out/preview.mp4`.
 
 Рендер параметрлері `remotion.config.ts` ішінде: H.264, CRF 16, yuv420p, `x264 slow`.
 Remotion өз браузерін жүктей алмайтын ортада жергілікті Chrome Headless Shell қолданылады

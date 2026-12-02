@@ -613,6 +613,8 @@ def build():
     for k, wf in enumerate(q["words"]):
         fx.add(pluck(word_notes[k], 0.4, 1.4), F(wf), 0.2, pan=-0.3 + 0.1 * k)
         fx.add(ui_click(0.6), F(wf), 0.12)
+    fx.add(swish(0.28), F(q["highlight"]) - 0.03, 0.35, pan=-0.2)
+    fx.add(pluck(84, 0.5, 1.6), F(q["highlight"]) + 0.25, 0.18)
     fx.add(swish(0.3), F(q["exit"]), 0.3)
 
     ct = CUES["cta"]

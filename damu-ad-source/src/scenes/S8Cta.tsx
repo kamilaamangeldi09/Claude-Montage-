@@ -110,13 +110,21 @@ export const S8Cta: React.FC = () => {
         </svg>
       )}
 
+      {/* 2D morph from the red background */}
+      {show2D && (
+        <AbsoluteFill>
+          <div style={{ position: "absolute", left: cxm - hb.w / 2, top: cym - hb.h / 2, width: hb.w, height: hb.h, borderRadius: rad, background: C.red }} />
+          <div style={{ position: "absolute", left: cxm - vb.w / 2, top: cym - vb.h / 2, width: vb.w, height: vb.h, borderRadius: rad, background: C.red }} />
+        </AbsoluteFill>
+      )}
+
       {/* 3D plus */}
       {g >= K.plusLand && (
         <AbsoluteFill style={{ opacity: t3 }}>
           <ThreeCanvas flat width={width} height={height} camera={{ fov: FOV, position: [0, 0, CAM_Z] }}>
-            <StudioEnv intensity={0.3} />
-            <ambientLight intensity={0.3} />
-            <directionalLight position={[2, 4, 9]} intensity={0.85} />
+            <StudioEnv intensity={0.22} />
+            <ambientLight intensity={0.2} />
+            <directionalLight position={[3, 8, 5]} intensity={0.9} />
             <directionalLight position={[-6, -2, 1]} intensity={0.2} />
             <Plus3D
               arm={px2u(ARM)}
@@ -129,14 +137,6 @@ export const S8Cta: React.FC = () => {
               scale={sXY}
             />
           </ThreeCanvas>
-        </AbsoluteFill>
-      )}
-
-      {/* 2D morph from the red background */}
-      {show2D && (
-        <AbsoluteFill style={{ opacity: 1 - t3 }}>
-          <div style={{ position: "absolute", left: cxm - hb.w / 2, top: cym - hb.h / 2, width: hb.w, height: hb.h, borderRadius: rad, background: C.red }} />
-          <div style={{ position: "absolute", left: cxm - vb.w / 2, top: cym - vb.h / 2, width: vb.w, height: vb.h, borderRadius: rad, background: C.red }} />
         </AbsoluteFill>
       )}
 

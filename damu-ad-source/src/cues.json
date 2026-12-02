@@ -53,7 +53,7 @@
     "flipOut": 502
   },
   "workflow": {
-    "flipIn": 510,
+    "flipIn": 506,
     "headline": 518,
     "cursorIn": 522,
     "clickInput": 540,
@@ -71,6 +71,7 @@
   "question": {
     "slam": 682,
     "words": [697, 705, 712, 720, 727, 735, 742],
+    "highlight": 757,
     "exit": 788
   },
   "cta": {

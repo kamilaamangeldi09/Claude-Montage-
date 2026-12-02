@@ -7,7 +7,7 @@ import { S2Claude } from "./scenes/S2Claude";
 import { S3Timeline } from "./scenes/S3Timeline";
 import { S4Subtitles } from "./scenes/S4Subtitles";
 import { S5Music, S5_START } from "./scenes/S5Music";
-import { S6Workflow } from "./scenes/S6Workflow";
+import { S6Workflow, S6_START } from "./scenes/S6Workflow";
 import { S7Question, S7_START } from "./scenes/S7Question";
 import { S8Cta, S8_START } from "./scenes/S8Cta";
 import { C, CUES } from "./theme";
@@ -65,8 +65,8 @@ export const DamuAd: React.FC = () => {
           <S5Music />
         </Flip>
       </Sequence>
-      <Sequence name="06 Workflow in Claude" from={sc.workflow[0]} durationInFrames={sc.workflow[1] - sc.workflow[0] + 6}>
-        <Flip from={sc.workflow[0]} start={sc.workflow[0]} end={sc.workflow[0] + 8} dir="in">
+      <Sequence name="06 Workflow in Claude" from={S6_START} durationInFrames={sc.workflow[1] - S6_START + 6}>
+        <Flip from={S6_START} start={S6_START} end={S6_START + 10} dir="in">
           <S6Workflow />
         </Flip>
       </Sequence>

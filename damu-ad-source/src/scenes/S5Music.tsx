@@ -87,14 +87,13 @@ const WordAnim: React.FC<{ g: number }> = ({ g }) => {
   return (
     <div style={{ ...wordStyle, perspective: 900 }}>
       {"Анимация".split("").map((ch, i) => {
-        const s = sp(g, fps, K.word3 + i * 1.6, { damping: 12, stiffness: 170 });
-        const hop = i === 7 ? sp(g, fps, K.word3 + 20, { damping: 6, stiffness: 300 }) - sp(g, fps, K.word3 + 23, { damping: 8, stiffness: 220 }) : 0;
+        const s = sp(g, fps, K.word3 + i * 0.8, { damping: 13, stiffness: 210 });
         return (
           <span
             key={i}
             style={{
               display: "inline-block",
-              transform: `translate3d(${(1 - s) * -90}px, ${(1 - s) * 40 - hop * 30}px, ${(1 - s) * -400}px) rotateY(${(1 - s) * -110}deg) rotateZ(${(1 - s) * -20}deg)`,
+              transform: `translate3d(${(1 - s) * -90}px, ${(1 - s) * 40}px, ${(1 - s) * -400}px) rotateY(${(1 - s) * -110}deg) rotateZ(${(1 - s) * -20}deg)`,
               opacity: interpolate(s, [0, 0.2], [0, 1], clamp),
             }}
           >

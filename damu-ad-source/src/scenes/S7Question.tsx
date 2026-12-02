@@ -26,6 +26,9 @@ export const S7Question: React.FC = () => {
   const push = interpolate(g, [K.words[0], K.exit], [0.985, 1.035], { ...clamp, easing: easeInOut });
   const qRot = interpolate(g, [K.slam, 810], [-26, 18], clamp);
 
+  const hl = interpolate(g, [K.highlight, K.highlight + 9], [0, 1], { ...clamp, easing: ramp });
+  const hlOut = interpolate(g, [K.exit - 2, K.exit + 3], [1, 0], clamp);
+
   let idx = 0;
   return (
     <AbsoluteFill>
@@ -71,7 +74,41 @@ export const S7Question: React.FC = () => {
               }}
             >
               {LINES.map((ln, li) => (
-                <div key={li} style={{ whiteSpace: "nowrap" }}>
+                <div key={li} style={{ whiteSpace: "nowrap", position: "relative" }}>
+                  {li === 1 && hl > 0 && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: -10,
+                        right: -10,
+                        top: 8,
+                        bottom: 2,
+                        borderRadius: 16,
+                        background: C.milk,
+                        transformOrigin: "left center",
+                        scale: `${hl} 1`,
+                        opacity: hlOut,
+                      }}
+                    />
+                  )}
+                  {li === 1 && hl > 0 && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        color: C.red,
+                        clipPath: `inset(0 ${(1 - hl) * 100}% 0 0)`,
+                        opacity: hlOut,
+                        zIndex: 2,
+                      }}
+                    >
+                      {ln.map((w) => (
+                        <span key={w} style={{ display: "inline-block", margin: "0 0.12em" }}>
+                          {w}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {ln.map((w) => {
                     const i = idx++;
                     const at = K.words[i];

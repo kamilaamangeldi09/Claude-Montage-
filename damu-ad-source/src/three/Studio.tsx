@@ -88,23 +88,32 @@ export const ClaudeSpark3D: React.FC<{
 };
 
 /* ------------------------------------------------------------------ plus */
-const roundedRectShape = (w: number, h: number, r: number) => {
+/** Closed outline with every corner filleted (works for convex and concave corners). */
+const roundedPolygon = (pts: [number, number][], radii: number[]) => {
   const s = new THREE.Shape();
-  const x = -w / 2;
-  const y = -h / 2;
-  s.moveTo(x + r, y);
-  s.lineTo(x + w - r, y);
-  s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false);
-  s.lineTo(x + w, y + h - r);
-  s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false);
-  s.lineTo(x + r, y + h);
-  s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false);
-  s.lineTo(x, y + r);
-  s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
+  const n = pts.length;
+  const cut = (i: number) => {
+    const p = pts[i];
+    const prev = pts[(i - 1 + n) % n];
+    const next = pts[(i + 1) % n];
+    const r = radii[i];
+    const d1 = Math.hypot(prev[0] - p[0], prev[1] - p[1]);
+    const d2 = Math.hypot(next[0] - p[0], next[1] - p[1]);
+    const a: [number, number] = [p[0] + ((prev[0] - p[0]) / d1) * r, p[1] + ((prev[1] - p[1]) / d1) * r];
+    const b: [number, number] = [p[0] + ((next[0] - p[0]) / d2) * r, p[1] + ((next[1] - p[1]) / d2) * r];
+    return { a, b, p };
+  };
+  const c0 = cut(0);
+  s.moveTo(c0.b[0], c0.b[1]);
+  for (let k = 1; k <= n; k++) {
+    const c = cut(k % n);
+    s.lineTo(c.a[0], c.a[1]);
+    s.quadraticCurveTo(c.p[0], c.p[1], c.b[0], c.b[1]);
+  }
   return s;
 };
 
-/** A plus sign built from two rounded bars (arm = full length, thick = bar thickness), in world units. */
+/** A plus sign extruded from ONE outline (no seams), in world units. */
 export const Plus3D: React.FC<{
   arm: number;
   thick: number;
@@ -115,37 +124,43 @@ export const Plus3D: React.FC<{
   position?: [number, number, number];
   color: string;
 }> = ({ arm, thick, radius, depth, rotation, scale = [1, 1, 1], position = [0, 0, 0], color }) => {
-  const geos = useMemo(() => {
-    const opts = {
+  const geo = useMemo(() => {
+    const bevel = thick * 0.07;
+    const A = arm / 2 - bevel;
+    const T = thick / 2 - bevel;
+    const pts: [number, number][] = [
+      [-T, A], [T, A], [T, T], [A, T], [A, -T], [T, -T],
+      [T, -A], [-T, -A], [-T, -T], [-A, -T], [-A, T], [-T, T],
+    ];
+    const ro = Math.min(radius, T * 0.95);
+    const ri = ro * 0.35;
+    const radii = pts.map((_, i) => (i % 3 === 2 ? ri : ro));
+    const g = new THREE.ExtrudeGeometry(roundedPolygon(pts, radii), {
       depth,
       bevelEnabled: true,
-      bevelThickness: depth * 0.22,
-      bevelSize: thick * 0.08,
-      bevelSegments: 8,
-      curveSegments: 32,
-    };
-    const inset = thick * 0.08;
-    const h = new THREE.ExtrudeGeometry(roundedRectShape(arm - inset * 2, thick - inset * 2, radius - inset), opts);
-    const v = new THREE.ExtrudeGeometry(roundedRectShape(thick - inset * 2, arm - inset * 2, radius - inset), opts);
-    h.translate(0, 0, -depth / 2);
-    v.translate(0, 0, -depth / 2 + 0.0005);
-    return [h, v];
+      bevelThickness: depth * 0.2,
+      bevelSize: bevel,
+      bevelSegments: 10,
+      curveSegments: 24,
+    });
+    g.translate(0, 0, -depth / 2);
+    return g;
   }, [arm, thick, radius, depth]);
   const mat = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color(color),
-        roughness: 0.42,
-        clearcoat: 0.35,
-        clearcoatRoughness: 0.4,
+        emissive: new THREE.Color(color),
+        emissiveIntensity: 0.42,
+        roughness: 0.45,
+        clearcoat: 0.3,
+        clearcoatRoughness: 0.45,
       }),
     [color],
   );
   return (
     <group position={position} rotation={rotation} scale={scale}>
-      {geos.map((g, i) => (
-        <mesh key={i} geometry={g} material={mat} />
-      ))}
+      <mesh geometry={geo} material={mat} />
     </group>
   );
 };

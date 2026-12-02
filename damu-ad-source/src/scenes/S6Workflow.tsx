@@ -6,7 +6,8 @@ import { Portrait, Thumb } from "../components/VideoContent";
 import { clamp, easeInOut, easeOut, ramp, sp } from "../lib/anim";
 import { C, CUES, FONT } from "../theme";
 
-const S = CUES.scenes.workflow[0];
+export const S6_START = CUES.workflow.flipIn;
+const S = S6_START;
 const K = CUES.workflow;
 const WX = 70;
 const WY = 520;
@@ -211,7 +212,9 @@ export const S6Workflow: React.FC = () => {
   const think = sp(g, fps, K.send + 4, { damping: 12, stiffness: 160 });
 
   // camera
-  const zoom = interpolate(g, [K.send + 6, K.reveal], [1, 1.1], { ...clamp, easing: easeInOut });
+  const zoom =
+    interpolate(g, [K.headline, K.send], [0.985, 1.02], { ...clamp, easing: easeInOut }) *
+    interpolate(g, [K.send + 6, K.reveal], [1, 1.08], { ...clamp, easing: easeInOut });
   const origin = { x: 540, y: 980 };
   const rv = interpolate(g, [K.reveal, K.finalVideo], [0, 1], { ...clamp, easing: ramp });
   const bgBlur = rv * 16;

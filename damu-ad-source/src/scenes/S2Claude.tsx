@@ -197,7 +197,9 @@ export const S2Claude: React.FC = () => {
     h: interpolate(ex, [0, 1], [card.h, 1920]),
     r: interpolate(ex, [0, 1], [30, 0]),
   };
-  const zoom = interpolate(g, [K.zoomOut, 240], [1, 2.2], { ...clamp, easing: easeIn });
+  const zoom =
+    interpolate(g, [K.zoomOut, 240], [1, 2.2], { ...clamp, easing: easeIn }) *
+    interpolate(g, [K.cards[0], K.zoomOut], [1, 1.06], { ...clamp, easing: easeInOut });
   const zBlur = interpolate(g, [K.zoomOut + 2, 240], [0, 10], clamp);
   const origin = `${card.x + card.w / 2}px ${card.y + card.h / 2}px`;
 
@@ -266,7 +268,7 @@ export const S2Claude: React.FC = () => {
                     width: c.w,
                     height: c.h,
                     opacity: interpolate(s, [0, 0.25], [0, 1], clamp),
-                    transform: `translate3d(${fromX * (1 - s)}px, ${fromY * (1 - s)}px, ${c.z * s}px) scale(${0.4 + 0.6 * s}) rotateY(${(1 - s) * (i % 2 ? -40 : 40)}deg)`,
+                    transform: `translate3d(${fromX * (1 - s)}px, ${fromY * (1 - s) + Math.sin(g * 0.07 + i * 1.7) * 9}px, ${c.z * s}px) scale(${0.4 + 0.6 * s}) rotateY(${(1 - s) * (i % 2 ? -40 : 40)}deg) rotateZ(${Math.sin(g * 0.05 + i) * 1.2}deg)`,
                     background: i === 2 ? C.graphite : "#FFFFFF",
                     border: i === 2 ? "none" : cardBase.border,
                   }}
