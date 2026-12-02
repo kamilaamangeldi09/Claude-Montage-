@@ -1,0 +1,84 @@
+{
+  "_comment": "Single source of truth for timing. All values are GLOBAL frames at 30 fps (120 BPM => one beat = 15 frames). Used by the Remotion scenes AND by scripts/make_audio.py, so picture and sound stay in sync.",
+  "fps": 30,
+  "bpm": 120,
+  "durationInFrames": 900,
+  "scenes": {
+    "hook": [0, 90],
+    "claude": [90, 240],
+    "timeline": [240, 330],
+    "subtitles": [330, 420],
+    "music": [420, 510],
+    "workflow": [510, 690],
+    "question": [690, 810],
+    "cta": [810, 900]
+  },
+  "hook": {
+    "logoIn": 0,
+    "buttonIn": 10,
+    "cursorIn": 12,
+    "click": 30,
+    "shatter": 33,
+    "line1": 38,
+    "line2": 45,
+    "line3": 52,
+    "riser": 60,
+    "portal": 80
+  },
+  "claude": {
+    "logoIn": 90,
+    "ring": 106,
+    "cards": [116, 124, 132, 140],
+    "text1": 150,
+    "text2": 157,
+    "emphasis": 165,
+    "zoomOut": 224
+  },
+  "timeline": {
+    "title": 241,
+    "titleLock": 248,
+    "cuts": [255, 270, 285, 300],
+    "barsWipe": 316
+  },
+  "subtitles": {
+    "mockIn": 330,
+    "word1": 360,
+    "word2": 375,
+    "waveWipe": 408
+  },
+  "music": {
+    "word1": 420,
+    "word2": 450,
+    "word3": 480,
+    "flipOut": 502
+  },
+  "workflow": {
+    "flipIn": 510,
+    "headline": 518,
+    "cursorIn": 522,
+    "clickInput": 540,
+    "typeStart": 544,
+    "framesPerChar": 1,
+    "prompt": "Маған таргетке арналған кәсіби видео монтаждап бер",
+    "send": 600,
+    "build": 610,
+    "clips": [622, 630, 637, 645],
+    "subs": 648,
+    "musicSync": 652,
+    "reveal": 656,
+    "finalVideo": 670
+  },
+  "question": {
+    "slam": 682,
+    "words": [697, 705, 712, 720, 727, 735, 742],
+    "exit": 788
+  },
+  "cta": {
+    "morph": 798,
+    "plusLand": 818,
+    "text": 826,
+    "cursorIn": 834,
+    "click": 855,
+    "logo": 862
+  }
+}
