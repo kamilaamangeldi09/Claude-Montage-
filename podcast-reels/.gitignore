@@ -1,0 +1,6 @@
+node_modules/
+out/
+.remotion/
+*.log
+# Uploaded font: kept local (public repo, license unknown)
+public/fonts/*.ttf
